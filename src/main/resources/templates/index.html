@@ -12,8 +12,15 @@
 </head>
 <body>
     <div class="container">
+        <div class="mb-3">
+            <a href="?lang=vi" class="btn btn-sm btn-outline-primary">VI</a>
+            <a href="?lang=en" class="btn btn-sm btn-outline-secondary">EN</a>
+        </div>
+        <h4 class="mb-3">
+            <span th:text="#{label.owner}"></span>:
+            <span th:text="${ownerName}"></span>
+        </h4>
         <div>
-
             <h1 class="text-center">Danh sách công việc cần làm</h1>
             <a th:href="@{/add}" class="btn btn-primary mb-3">Thêm mới</a>
             <div th:if="${message}" class="alert alert-success mb-3">
@@ -22,12 +29,12 @@
             <table class="table table-bordered table-hover">
                 <thead class="table-dark">
                     <tr>
-                        <th>Mã công việc</th>
-                        <th>Nội dung</th>
-                        <th>Hạn</th>
-                        <th>Trạng thái</th>
-                        <th>Ưu tiên</th>
-                        <th>Hành động</th>
+                        <th th:text="#{table.id}"></th>
+                        <th th:text="#{table.content}"></th>
+                        <th th:text="#{table.dueDate}"></th>
+                        <th th:text="#{table.status}"></th>
+                        <th th:text="#{table.priority}"></th>
+                        <th th:text="#{table.action}"></th>
                     </tr>
                 </thead>
                 <tbody>
@@ -48,14 +55,14 @@
                             </span>
                         </td>
                         <td>
-                            <a th:href="@{/edit/{id}(id=${todo.id})}" class="btn btn-warning btn-sm">
-                                Sửa
+                            <a th:href="@{/edit/{id}(id=${todo.id})}"
+                               class="btn btn-warning btn-sm"
+                               th:text="#{btn.edit}">
                             </a>
-
                             <a th:href="@{/delete/{id}(id=${todo.id})}"
                                class="btn btn-danger btn-sm"
-                               onclick="return confirm('Bạn có chắc muốn xóa?')">
-                                Xóa
+                               onclick="return confirm('Bạn có chắc muốn xóa?')"
+                               th:text="#{btn.delete}">
                             </a>
                         </td>
                     </tr>

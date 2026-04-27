@@ -4,15 +4,13 @@ import com.personal.model.entity.Todo;
 import com.personal.model.status.Priority;
 import com.personal.model.status.TodoStatus;
 import com.personal.service.TodoService;
+import jakarta.servlet.http.HttpSession;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import java.util.Optional;
@@ -24,7 +22,14 @@ public class TodoController {
     private TodoService todoService;
 
     @GetMapping("/")
-    public String showTodoList(Model model) {
+    public String showTodoList(Model model, HttpSession session) {
+        String name = (String) session.getAttribute("ownerName");
+
+        if (name == null) {
+            return "redirect:/welcome";
+        }
+
+        model.addAttribute("ownerName", name);
         model.addAttribute("todos", todoService.findAll());
         model.addAttribute("todo", new Todo());
         model.addAttribute("priorities", Priority.values());
@@ -84,6 +89,26 @@ public class TodoController {
         todoService.deleteById(id);
 
         redirectAttributes.addFlashAttribute("message", "Xóa thành công!");
+        return "redirect:/";
+    }
+
+    @GetMapping("/welcome")
+    public String showWelcome() {
+        return "welcome";
+    }
+
+    @PostMapping("/welcome")
+    public String saveName(@RequestParam String name,
+                           HttpSession session,
+                           RedirectAttributes redirectAttributes) {
+
+        if (name == null || name.trim().isEmpty()) {
+            redirectAttributes.addFlashAttribute("error", "Tên không được để trống!");
+            return "redirect:/welcome";
+        }
+
+        session.setAttribute("ownerName", name);
+
         return "redirect:/";
     }
 
